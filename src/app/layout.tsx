@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PortfolioLoader } from '@/components/PortfolioLoader';
 import './globals.css';
 
-const siteTitle = 'Muhammad Hassaan Tahir | MERN Stack Developer';
+const siteTitle = 'Muhammad Hassaan | Portfolio';
 const siteDescription =
   'Portfolio of Muhammad Hassaan Tahir, a MERN Stack Developer building responsive full-stack web applications with React, Next.js, Node.js, and MongoDB.';
 const siteUrl =
