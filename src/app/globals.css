@@ -661,7 +661,7 @@ section {
   line-height: 1.75;
 }
 
-.contact-github-link {
+.contact-resume-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -671,7 +671,7 @@ section {
   font-weight: 600;
 }
 
-.contact-github-link:hover {
+.contact-resume-link:hover {
   color: #f0abfc;
 }
 

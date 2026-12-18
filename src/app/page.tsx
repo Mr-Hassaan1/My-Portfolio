@@ -400,12 +400,11 @@ export default function Home() {
                 reliable web experiences with a great team.
               </p>
               <a
-                className="contact-github-link"
-                href="https://github.com/Mr-Hassaan1"
-                target="_blank"
-                rel="noreferrer"
+                className="contact-resume-link"
+                href="/Muhammad-Hassaan-Tahir-CV.pdf"
+                download="Muhammad-Hassaan-Tahir-CV.pdf"
               >
-                Explore my GitHub <ArrowUpRight className="h-4 w-4" />
+                Download Resume <Download className="h-4 w-4" />
               </a>
             </div>
             <div className="contact-methods">
