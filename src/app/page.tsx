@@ -1,20 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
+  Download,
+  GraduationCap,
+  Mail,
+} from "lucide-react";
 import {
   FaCss3,
   FaGithub,
   FaLaptopCode,
+  FaLinkedinIn,
 } from "react-icons/fa";
 import { SectionHeading } from "@/components/SectionHeading";
-import { FloatingShape } from "@/components/FloatingShape";
 import { SkillCard } from "@/components/SkillCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { AnimatedTyping } from "@/components/AnimatedTyping";
 import { Navbar } from "@/components/Navbar";
-import { HeroPulse } from "@/components/HeroPulse";
-import { projects, skills, stats } from "@/data/sections";
+import { projects, skills } from "@/data/sections";
 import {
   SiHtml5,
   SiJavascript,
@@ -84,59 +90,89 @@ const iconMap = {
 export default function Home() {
   return (
     <>
-      <main className="relative overflow-hidden px-6 pb-28 pt-8 sm:px-10 lg:px-16">
+      <main className="relative overflow-hidden px-6 pb-28 sm:px-10 lg:px-16">
         <Navbar />
 
         <section
           id="home"
-          className="relative overflow-hidden rounded-[3rem] border border-white/10 bg-slate-950/70 px-6 py-16 shadow-2xl shadow-slate-950/20 backdrop-blur-xl sm:px-10 lg:px-16"
+          className="hero-section relative -mx-6 flex min-h-[calc(100svh-160px)] scroll-mt-24 items-center justify-center overflow-hidden px-6 py-16 text-center sm:-mx-10 sm:px-10 lg:-mx-16 lg:px-16"
         >
-          <FloatingShape size={220} style={{ top: -40, left: -40 }} delay={0} />
-          <FloatingShape size={180} style={{ top: 80, right: -60 }} delay={2} />
-          <FloatingShape
-            size={140}
-            style={{ bottom: 20, left: 32 }}
-            delay={1}
-          />
-          <HeroPulse />
+          <div className="hero-wireframe" aria-hidden="true">
+            <svg viewBox="0 0 420 420" fill="none">
+              <path
+                d="M210 27 337 84 391 210 337 336 210 393 83 336 29 210 83 84 210 27Z"
+                stroke="currentColor"
+              />
+              <path
+                d="m83 84 254 252M337 84 83 336M210 27v366M29 210h362M83 84l254 0-127 309-127-309ZM83 336l254 0-127-309-127 309Z"
+                stroke="currentColor"
+              />
+              <circle cx="210" cy="210" r="96" stroke="currentColor" />
+              <ellipse cx="210" cy="210" rx="96" ry="38" stroke="currentColor" />
+              <ellipse
+                cx="210"
+                cy="210"
+                rx="38"
+                ry="96"
+                stroke="currentColor"
+              />
+            </svg>
+          </div>
 
-          <div className="flex justify-center text-center">
-            <div className="max-w-3xl space-y-8">
-              <div className="inline-flex items-center gap-3 rounded-full bg-sky-400/10 px-4 py-2 text-sm text-sky-200 ring-1 ring-sky-400/20 backdrop-blur-xl">
-                <span className="h-2.5 w-2.5 rounded-full bg-sky-300 shadow-glow" />
-                Software Developer
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+          <motion.div
+            className="hero-content relative z-10 mx-auto w-full max-w-5xl"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-violet-400/20 bg-violet-400/10 px-5 py-3 font-mono text-sm text-violet-200 backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.8)]" />
+              Available for exciting opportunities
+            </div>
+
+            <h1 className="hero-title font-extrabold leading-[1.05] tracking-[-0.065em] text-white">
+              MERN Stack
+              <span className="hero-title-gradient block">Developer</span>
+            </h1>
+            <p className="mt-7 text-lg font-medium text-slate-200 sm:text-xl">
+              Hi, I&apos;m Muhammad Hassaan Tahir
+            </p>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+              I build modern, thoughtful web experiences from the first line of
+              code to the final pixel.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-violet-100"
               >
-                <p className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-                  I&apos;m{" "}
-                  <span className="text-sky-300">Muhammad Hassaan Tahir</span>,
-                  a Full-Stack Web Developer passionate about building fast,
-                  scalable, and visually engaging digital experiences.
-                </p>
-                <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-                  I transform ideas into modern web applications with clean
-                  code, intuitive design, and exceptional performance.
-                </p>
-                <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-                  I design and build fast, accessible, and scalable web
-                  applications that combine clean architecture, thoughtful user
-                  experiences, and modern technologies to solve real-world
-                  problems.
-                </p>
-              </motion.div>
+                Explore my work <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white hover:border-violet-300/50 hover:bg-white/5"
+              >
+                Get in touch
+              </a>
+              <a
+                href="/Muhammad-Hassaan-Tahir-CV.pdf"
+                download="Muhammad-Hassaan-Tahir-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/5 px-6 py-3 text-sm font-medium text-violet-100 hover:border-violet-300/40 hover:bg-violet-300/10"
+              >
+                Download CV <Download className="h-4 w-4" />
+              </a>
+            </div>
 
+            <div className="mt-10">
               <AnimatedTyping />
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <motion.section
           id="about"
-          className="mt-16 max-w-7xl"
+          className="mx-auto mt-8 max-w-7xl"
           initial={{ opacity: 0, y: 32 }}
           whileInView={{
             opacity: 1,
@@ -145,65 +181,127 @@ export default function Home() {
           }}
           viewport={{ once: true, amount: 0.2 }}
         >
-          <SectionHeading
-            align="center"
-            eyebrow="About"
-            title="A future-focused engineer with a product mindset"
-            description="I combine clean interfaces, motion, and performance engineering to create digital products that feel fast, modern, and memorable."
-          />
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_0.55fr]">
-            <div className="space-y-6 rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 shadow-2xl shadow-slate-950/20 backdrop-blur-xl">
-              <p className="text-base leading-8 text-slate-300">
-                I am a full-stack web developer who loves transforming ambitious
-                ideas into elegant web experiences. My work spans product design
-                systems, developer tools, and polished interfaces with
-                animation, accessibility, and performance at the core.
-              </p>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-3xl border border-white/10 bg-white/5 p-5 text-center"
-                  >
-                    <p className="text-3xl font-semibold text-white">
-                      {stat.value}
-                    </p>
-                    <p className="mt-2 text-sm text-slate-400">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="mb-10 max-w-3xl">
+            <p className="text-sm uppercase tracking-[0.35em] text-sky-300/70">
+              About me
+            </p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              Hi, I’m Muhammad Hassaan Tahir.
+            </h2>
+          </div>
+          <div className="about-layout">
+            <div className="about-profile-column">
+              <article className="about-profile-card">
+                <div className="about-profile-meta">
+                  <span className="about-monogram">MHT</span>
+                  <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                    Professional summary
+                  </p>
+                </div>
+                <div className="mt-8">
+                  <h3 className="text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                    MERN Stack Developer focused on building user-friendly web
+                    applications.
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+                    MERN Stack Developer experienced in building responsive web
+                    applications, REST APIs, authentication, and MongoDB data
+                    models with React, Node.js, and Express.
+                  </p>
+                </div>
+                <div className="about-focus-list">
+                  <span>
+                    <Code2 className="h-4 w-4" /> React &amp; Next.js
+                  </span>
+                  <span>
+                    <Code2 className="h-4 w-4" /> Node.js &amp; REST APIs
+                  </span>
+                  <span>
+                    <Code2 className="h-4 w-4" /> MongoDB &amp; SQL
+                  </span>
+                </div>
+              </article>
+
+              <article className="about-education-card">
+                <div className="about-education-icon">
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.18em] text-violet-300">
+                    Education
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold text-white">
+                    Associate Degree in Computer Science
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-400">
+                    Riphah International University · 2022–2024
+                  </p>
+                  <p className="mt-3 text-xs text-slate-500">
+                    MERN Stack Web Development · Technocation · 2025
+                  </p>
+                </div>
+              </article>
             </div>
-            <div className="space-y-6 rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 shadow-2xl shadow-slate-950/20 backdrop-blur-xl">
-              <div className="space-y-3">
-                <h3 className="text-xl font-semibold text-white">Education</h3>
-                <p className="text-slate-300">
-                  Bachelor of Computer Science focused on software architecture
-                  and modern web systems.
-                </p>
+
+            <article className="about-experience-card">
+              <div className="about-experience-heading">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-violet-300">
+                    Career journey
+                  </p>
+                  <h3 className="mt-2 text-2xl font-semibold text-white">
+                    Experience
+                  </h3>
+                </div>
+                <span className="about-experience-total">
+                  <BriefcaseBusiness className="h-4 w-4" />
+                  1 year professional
+                </span>
               </div>
-              <div className="space-y-3">
-                <h3 className="text-xl font-semibold text-white">Experience</h3>
-                <p className="text-slate-300">
-                  Delivered end-to-end product launches, UI systems, and
-                  platform tooling for engineering teams across startups and
-                  high-growth design studios.
-                </p>
+
+              <div className="about-timeline">
+                <div className="about-timeline-entry">
+                  <p className="about-timeline-date">Sep 2025 – Aug 2026</p>
+                  <h4>MERN Stack Developer</h4>
+                  <p className="about-timeline-company">
+                    Technocation Pvt. Ltd. · Rawalpindi
+                  </p>
+                  <p className="about-timeline-description">
+                    Developed full-stack MERN applications, responsive React
+                    interfaces, REST APIs, authentication, and MongoDB data
+                    models. Worked with Next.js routing and deployed projects
+                    to Vercel, Netlify, and Render.
+                  </p>
+                </div>
+                <div className="about-timeline-entry">
+                  <p className="about-timeline-date">Jun 2025 – Aug 2025</p>
+                  <h4>MERN Stack Developer Intern</h4>
+                  <p className="about-timeline-company">
+                    Technocation Pvt. Ltd. · Rawalpindi
+                  </p>
+                  <p className="about-timeline-description">
+                    Built reusable React components, integrated REST APIs, and
+                    supported authentication, database operations, and
+                    application debugging.
+                  </p>
+                </div>
+                <div className="about-timeline-entry">
+                  <p className="about-timeline-date">2022 – Present</p>
+                  <h4>Freelance Graphic Designer</h4>
+                  <p className="about-timeline-company">Self-employed</p>
+                  <p className="about-timeline-description">
+                    Create branding and promotional graphics, coordinating
+                    directly with clients from brief through final delivery.
+                  </p>
+                </div>
               </div>
-              <div className="space-y-3">
-                <h3 className="text-xl font-semibold text-white">Passion</h3>
-                <p className="text-slate-300">
-                  I care deeply about accessibility, motion that serves clarity,
-                  and building websites that feel premium without compromising
-                  speed.
-                </p>
-              </div>
-            </div>
+            </article>
           </div>
         </motion.section>
 
         <section
           id="skills"
-          className="mt-20 max-w-7xl scroll-mt-28 sm:scroll-mt-32"
+          className="mx-auto mt-14 max-w-7xl scroll-mt-28 sm:scroll-mt-32"
         >
           <SectionHeading
             align="center"
@@ -211,16 +309,26 @@ export default function Home() {
             title="Modern stack, polished workflow"
             description="A collection of frontend, backend, database, and tooling skills used to build fast and delightful digital products."
           />
-          <div className="space-y-6">
+          <div className="skills-grid-layout">
             {skills.map((category) => (
               <div
                 key={category.category}
-                className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-5 shadow-2xl shadow-slate-950/20 backdrop-blur-xl sm:p-6"
+                className={`skills-category ${category.category === "Frontend" ? "skills-category-featured" : ""}`}
               >
-                <h3 className="mb-5 text-center text-xl font-semibold text-white">
-                  {category.category}
-                </h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="skills-category-heading">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300/70">
+                      Expertise
+                    </p>
+                    <h3 className="mt-1 text-xl font-semibold text-white">
+                      {category.category}
+                    </h3>
+                  </div>
+                  <span className="skills-count">
+                    {String(category.items.length).padStart(2, "0")} skills
+                  </span>
+                </div>
+                <div className="skills-items-grid">
                   {category.items.map((item) => {
                     const Icon = iconMap[
                       item.icon as keyof typeof iconMap
@@ -229,7 +337,6 @@ export default function Home() {
                       <SkillCard
                         key={item.name}
                         name={item.name}
-                        level={item.level}
                         Icon={Icon}
                       />
                     );
@@ -242,7 +349,7 @@ export default function Home() {
 
         <motion.section
           id="projects"
-          className="mt-20 max-w-7xl"
+          className="mx-auto mt-20 max-w-7xl"
           initial={{ opacity: 0, y: 32 }}
           whileInView={{
             opacity: 1,
@@ -254,8 +361,8 @@ export default function Home() {
           <SectionHeading
             align="center"
             eyebrow="Projects"
-            title="Open-source and product work with polish"
-            description="Selected project work featuring motion-led interfaces, modern architecture, and UI crafted for premium digital experiences."
+            title="Selected work, from feature to implementation."
+            description="A closer look at what I built, how each project works, and the tools behind it."
           />
           <div className="grid gap-8 lg:grid-cols-3">
             {projects.map((project) => (
@@ -266,7 +373,7 @@ export default function Home() {
 
         <motion.section
           id="contact"
-          className="mx-auto mt-20 max-w-2xl"
+          className="mx-auto mt-20 max-w-7xl"
           initial={{ opacity: 0, y: 32 }}
           whileInView={{
             opacity: 1,
@@ -276,39 +383,75 @@ export default function Home() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <SectionHeading
-            align="center"
+            align="left"
             eyebrow="Get in touch"
-            title="Let’s build the next premium experience together"
-            description="Reach out for full-stack, design-driven web development, open-source collaboration, or contract leadership."
+            title="Let’s make your next idea work on the web."
+            description="Have a project, opportunity, or collaboration in mind? I’d love to hear from you."
           />
-          <div>
-            <div className="space-y-6 rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 text-center shadow-2xl shadow-slate-950/20 backdrop-blur-xl">
-              <div className="space-y-3">
-                <p className="text-sm uppercase tracking-[0.35em] text-sky-300/70">
-                  Get in touch
-                </p>
-                <h3 className="text-2xl font-semibold text-white">
-                  Contact details
-                </h3>
-              </div>
-              <div className="space-y-4 text-slate-300">
-                <div className="flex items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-4">
-                  <Mail className="h-5 w-5 text-sky-300" />
-                  <span>md.hassaan.tahir@email.com</span>
-                </div>
-
-                <div className="flex items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-4">
-                  <FaGithub className="h-5 w-5 text-sky-300" />
-                  <a
-                    href="https://github.com/Mr-Hassaan1"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-slate-200 hover:text-white"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
+          <div className="contact-panel">
+            <div className="contact-copy">
+              <span className="contact-availability">
+                <span />
+                Open to opportunities
+              </span>
+              <h3>Good work starts with a conversation.</h3>
+              <p>
+                I’m a MERN Stack Developer interested in building useful,
+                reliable web experiences with a great team.
+              </p>
+              <a
+                className="contact-github-link"
+                href="https://github.com/Mr-Hassaan1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Explore my GitHub <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+            <div className="contact-methods">
+              <a
+                className="contact-method"
+                href="mailto:mr.hassaan05@gmail.com"
+              >
+                <span className="contact-method-icon">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <span className="contact-method-copy">
+                  <span>Email me</span>
+                  <strong>mr.hassaan05@gmail.com</strong>
+                </span>
+                <ArrowUpRight className="contact-method-arrow h-4 w-4" />
+              </a>
+              <a
+                className="contact-method"
+                href="https://github.com/Mr-Hassaan1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-method-icon">
+                  <FaGithub className="h-5 w-5" />
+                </span>
+                <span className="contact-method-copy">
+                  <span>GitHub</span>
+                  <strong>github.com/Mr-Hassaan1</strong>
+                </span>
+                <ArrowUpRight className="contact-method-arrow h-4 w-4" />
+              </a>
+              <a
+                className="contact-method"
+                href="https://www.linkedin.com/in/mr-hassaan1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-method-icon">
+                  <FaLinkedinIn className="h-5 w-5" />
+                </span>
+                <span className="contact-method-copy">
+                  <span>LinkedIn</span>
+                  <strong>linkedin.com/in/mr-hassaan1</strong>
+                </span>
+                <ArrowUpRight className="contact-method-arrow h-4 w-4" />
+              </a>
             </div>
           </div>
         </motion.section>

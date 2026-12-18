@@ -10,13 +10,18 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  const scrollToSection = (sectionId: string) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   useEffect(() => {
+    const navigationEntry = performance.getEntriesByType(
+      "navigation",
+    )[0] as PerformanceNavigationTiming | undefined;
+    const previousScrollRestoration = window.history.scrollRestoration;
+    const shouldResetScroll = navigationEntry?.type === "reload";
+
+    if (shouldResetScroll) {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
     const onScroll = () => setIsScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -40,23 +45,26 @@ export function Navbar() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
+      if (shouldResetScroll) {
+        window.history.scrollRestoration = previousScrollRestoration;
+      }
     };
   }, []);
 
   return (
     <header
-      className={`sticky top-4 z-50 mx-auto w-full max-w-7xl px-6 transition-all duration-300 sm:px-10 lg:px-16 ${
+      className={`site-header sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-slate-950/90 shadow-2xl shadow-slate-950/25 backdrop-blur-2xl"
+          ? "is-scrolled bg-[#09090d]/95 shadow-xl shadow-black/20 backdrop-blur-2xl"
           : "bg-transparent"
       }`}
     >
-      <nav className="flex items-center justify-between rounded-full border border-white/10 bg-slate-950/20 px-4 py-3 shadow-xl shadow-slate-950/10 backdrop-blur-xl backdrop-saturate-150">
+      <nav className="site-nav mx-auto flex items-center justify-between border-b border-white/[0.08] px-6 py-6 sm:px-6 lg:px-10">
         <a
           href="#home"
-          className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300 transition hover:text-cyan-200"
+          className="site-brand whitespace-nowrap text-base font-bold tracking-tight text-white hover:text-violet-200 sm:text-lg lg:text-xl"
         >
-          Profile
+          Muhammad Hassaan <span>Tahir</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -64,7 +72,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm transition hover:text-white ${activeSection === link.href.slice(1) ? "text-sky-300" : "text-slate-300"}`}
+              className={`text-sm transition hover:text-white ${activeSection === link.href.slice(1) ? "text-violet-300" : "text-slate-300"}`}
             >
               {link.label}
             </a>
@@ -74,7 +82,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-sm font-medium text-sky-200 transition hover:bg-sky-400/20 md:inline-flex"
+            className="hidden rounded-full border border-violet-400/25 bg-violet-400/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-400/20 md:inline-flex"
           >
             Let&apos;s talk
           </a>
@@ -82,7 +90,9 @@ export function Navbar() {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-950/90 text-slate-200 transition hover:border-sky-300/40 md:hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="site-menu-button inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-slate-200 transition hover:border-violet-300/40 md:hidden"
             onClick={() => setIsOpen((current) => !current)}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -97,7 +107,8 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="mt-3 overflow-hidden rounded-3xl border border-white/10 bg-slate-950/95 p-5 shadow-2xl shadow-slate-950/25 backdrop-blur-xl md:hidden"
+            id="mobile-navigation"
+            className="mt-3 overflow-hidden rounded-3xl border border-white/10 bg-[#0c0b11]/95 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -106,7 +117,7 @@ export function Navbar() {
                   href={link.href}
                   className={`rounded-2xl px-4 py-3 text-sm transition ${
                     activeSection === link.href.slice(1)
-                      ? "bg-sky-400/10 text-sky-200"
+                      ? "bg-violet-400/10 text-violet-200"
                       : "text-slate-300 hover:bg-white/5 hover:text-white"
                   }`}
                   onClick={() => setIsOpen(false)}
