@@ -1,17 +1,16 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 const phrases = [
-  'Full Stack MERN Developer',
-  'Building Fast, Scalable & Modern Web Apps',
-  'React | Next.js | Node.js | Express.js | MongoDB',
-  'Writing Clean, Maintainable Code',
-  'Open to Opportunities & Collaboration',
+  'MERN apps, built from idea to launch.',
+  'React interfaces made for real people.',
+  'REST APIs, auth, and reliable data.',
+  'From MongoDB schemas to deployment.',
 ];
 
 export function AnimatedTyping() {
-  const [text, setText] = useState("");
+  const [text, setText] = useState('');
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [letterIndex, setLetterIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -19,12 +18,12 @@ export function AnimatedTyping() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
 
     updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
+    mediaQuery.addEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener('change', updatePreference);
   }, []);
 
   useEffect(() => {
