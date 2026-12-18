@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const alt =
   'Muhammad Hassaan Tahir - MERN Stack Developer portfolio';
 export const size = { width: 1200, height: 630 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/sections";
@@ -8,7 +8,27 @@ import { navLinks } from "@/data/sections";
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [activeSection, setActiveSection] = useState("home");
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        headerRef.current &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [isOpen]);
 
   useEffect(() => {
     const navigationEntry = performance.getEntriesByType(
@@ -22,7 +42,36 @@ export function Navbar() {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    let previousScrollY = window.scrollY;
+    let scrollDirection = 0;
+    let directionDistance = 0;
+
+    const onScroll = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - previousScrollY;
+
+      setIsScrolled(currentScrollY > 20);
+
+      if (currentScrollY <= 20) {
+        setIsVisible(true);
+        scrollDirection = 0;
+        directionDistance = 0;
+      } else if (delta !== 0) {
+        const nextDirection = Math.sign(delta);
+        if (nextDirection !== scrollDirection) {
+          scrollDirection = nextDirection;
+          directionDistance = 0;
+        }
+
+        directionDistance += Math.abs(delta);
+        if (directionDistance >= 8) {
+          setIsVisible(scrollDirection < 0);
+          directionDistance = 0;
+        }
+      }
+
+      previousScrollY = currentScrollY;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -53,7 +102,11 @@ export function Navbar() {
 
   return (
     <header
-      className={`site-header sticky top-0 z-50 transition-all duration-300 ${
+      ref={headerRef}
+      onFocus={() => setIsVisible(true)}
+      className={`site-header sticky top-0 z-50 transition-transform duration-300 ${
+        isVisible || isOpen ? "translate-y-0" : "-translate-y-full"
+      } ${
         isScrolled
           ? "is-scrolled bg-[#09090d]/95 shadow-xl shadow-black/20 backdrop-blur-2xl"
           : "bg-transparent"
@@ -89,7 +142,7 @@ export function Navbar() {
 
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             className="site-menu-button inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-slate-200 transition hover:border-violet-300/40 md:hidden"
@@ -108,7 +161,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
             id="mobile-navigation"
-            className="mt-3 overflow-hidden rounded-3xl border border-white/10 bg-[#0c0b11]/95 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl md:hidden"
+            className="mx-6 mt-3 overflow-hidden rounded-3xl border border-white/10 bg-[#0c0b11]/95 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (

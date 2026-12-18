@@ -90,7 +90,7 @@ const iconMap = {
 export default function Home() {
   return (
     <>
-      <main className="relative overflow-hidden px-6 pb-28 sm:px-10 lg:px-16">
+      <main className="relative overflow-x-clip px-6 pb-28 sm:px-10 lg:px-16">
         <Navbar />
 
         <section
